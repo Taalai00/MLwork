@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  speech_api:
+    build: .
+    ports:
+      - "8501:8501"
+    restart: unless-stopped
+    environment:
+      - SOME_ENV_VAR=value
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
